@@ -39,7 +39,7 @@ Deliver a demoable milestone with these user-visible capabilities:
 - Extractors (rules or LLM) create candidates only. A human approves before anything becomes an entity or relationship. Provenance records source, parser version, extractor, model, and prompt version.
 - Access rules are enforced in backend services, with PostgreSQL Row-Level Security as a second guard. Retrieval filters by visibility before an LLM sees any text. A prompt is never a security boundary.
 - Search uses PostgreSQL full-text search and pgvector behind one search service.
-- The AI work is first built as a standalone Python toolkit during the 30 Hours program and then plugged into this app. The toolkit uses this app's entity and relationship types as its output schema.
+- The AI work is first built as a standalone Python toolkit during the 30 Hours program and then plugged into this app. The toolkit uses this app's entity and relationship types as its output schema. Its goals and integration map are in `docs/plans/30-hours-ai-toolkit.md`.
 - External platform sync, OCR, model training, automatic canonical writes by an LLM, and independent CRUD services stay out of scope.
 
 ## Open Decisions

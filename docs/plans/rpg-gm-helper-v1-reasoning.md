@@ -74,6 +74,10 @@ React with TypeScript provides a useful typed client boundary and deliberate fro
 
 A plain typed API client is enough. Heavy client-state or framework abstractions remain unjustified until repeated state coordination creates a concrete need.
 
+SQLAlchemy is the data layer, with `psycopg` only as its PostgreSQL driver. Raw `psycopg` everywhere would teach SQL more directly but means hand-written mapping and session plumbing for a relational model that keeps growing. SQLModel was rejected because it is a layer on top of SQLAlchemy that adds nothing yet, and complex cases need SQLAlchemy knowledge anyway. Other ORMs such as Peewee or Tortoise are less standard for FastAPI with Alembic.
+
+The frontend toolchain is deliberately small and strict from the start. Prettier is the only formatter; ESLint with typed `typescript-eslint` and `eslint-plugin-react-hooks` checks correctness, and `eslint-config-prettier` stops the two from fighting. Import-ordering, unused-import, filename, and broader React rule packs were left out until a concrete problem justifies their churn. The pre-commit hook is a plain local script rather than Husky or lint-staged, to keep dependencies few and the hook easy to debug.
+
 ## Why The Workspace Mockup Is Authoritative
 
 `docs/mockups/workspace-v1.html` is the app designer's approved representation of the frontend. UI implementation must reproduce its visual and interaction decisions rather than treating it as loose inspiration. That includes composition, hierarchy, proportions, responsive intent, Inter/Cinzel typography, palette, spacing, borders, shadows, controls, button placement, and interaction states.
